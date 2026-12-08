@@ -1,0 +1,63 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String    @id @default(uuid())
+  email     String    @unique
+  password  String
+  monitors  Monitor[]
+  createdAt DateTime  @default(now())
+}
+
+model Monitor {
+  id               String        @id @default(uuid())
+  userId           String
+  name             String
+  url              String
+  method           String        @default("GET")
+  intervalSec      Int           @default(300)
+  timeoutMs        Int           @default(10000)
+  expectedStatus   Int           @default(200)
+  isPaused         Boolean       @default(false)
+  currentStatus    String        @default("UNKNOWN")
+  consecutiveFails Int           @default(0)
+  nextCheckAt      DateTime      @default(now())
+  user             User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  checks           CheckResult[]
+  incidents        Incident[]
+
+  @@index([isPaused, nextCheckAt])
+}
+
+model CheckResult {
+  id         BigInt   @id @default(autoincrement())
+  monitorId  String
+  checkedAt  DateTime @default(now())
+  statusCode Int?
+  responseMs Int?
+  success    Boolean
+  error      String?
+  monitor    Monitor  @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+
+  @@index([monitorId, checkedAt])
+}
+
+model Incident {
+  id         String    @id @default(uuid())
+  monitorId  String
+  startedAt  DateTime  @default(now())
+  resolvedAt DateTime?
+  cause      String?
+  monitor    Monitor   @relation(fields: [monitorId], references: [id], onDelete: Cascade)
+}
