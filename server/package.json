@@ -1,10 +1,16 @@
 {
   "type": "module",
   "scripts": {
-    "dev": "tsx watch src/index.js",
-    "start": "tsx src/index.js"
-  },
+  "dev": "tsx watch src/index.js",
+  "start": "tsx src/index.js",
+  "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+},
+"jest": {
+  "testEnvironment": "node",
+  "transform": {}
+},
   "devDependencies": {
+    "jest": "^30.5.2",
     "nodemon": "^3.1.14",
     "prisma": "7.10.1"
   },
