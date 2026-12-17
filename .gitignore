@@ -1,9 +1,28 @@
-node_modules/     # installed packages, can be rebuilt with npm install
-.env              # your real secrets
-.env.*            # .env.local, .env.production, etc.
-!.env.example     # the "!" means: DO track this one
-dist/             # compiled output
+# dependencies
+node_modules/
+
+# secrets
+.env
+.env.*
+!.env.example
+
+# build output and reports
+dist/
 build/
-coverage/         # test reports
-*.log             # log files
-.DS_Store         # macOS junk files
+coverage/
+*.log
+.DS_Store
+
+# generated Prisma client (rebuild with: npx prisma generate)
+server/src/generated/
+
+# curl test cookies
+cookies.txt
+old-cookies.txt
+before-logout.txt
+
+# tool folders created by scaffolding
+.claude/
+.cursor/
+.agents/
+.devin/

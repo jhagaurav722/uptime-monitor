@@ -4,3 +4,5 @@ node_modules
 
 /src/generated/prisma
 cookies.txt
+old-cookies.txt
+before-logout.txt
