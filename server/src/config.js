@@ -12,4 +12,5 @@ export const config = {
   jwtAccessSecret: required("JWT_ACCESS_SECRET"),
   accessTtl: "15m",
   refreshTtlDays: 7,
+  allowPrivateTargets: process.env.ALLOW_PRIVATE_TARGETS === "true",
 };

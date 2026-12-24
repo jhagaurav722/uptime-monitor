@@ -1,3 +1,5 @@
+import { config } from "../config.js";
+import { isBlockedTarget } from "../services/ssrfGuard.js";
 import { z } from "zod";
 
 // Only http(s) URLs, and no "user:pass@" credentials embedded in them
@@ -14,7 +16,13 @@ const url = z
     } catch {
       return false;
     }
-  }, "URL must start with http:// or https:// and must not contain credentials");
+  }, "URL must start with http:// or https:// and must not contain credentials")
+  .refine(
+    (value) => config.allowPrivateTargets || !isBlockedTarget(value),
+    "URL must not point to localhost or a private address"
+  );
+
+
 
 // Field rules live here once, with NO defaults, so create and update share them
 const fields = {
