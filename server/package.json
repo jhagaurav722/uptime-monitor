@@ -1,14 +1,16 @@
 {
   "type": "module",
   "scripts": {
-  "dev": "tsx watch src/index.js",
-  "start": "tsx src/index.js",
-  "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
-},
-"jest": {
-  "testEnvironment": "node",
-  "transform": {}
-},
+    "scheduler": "tsx src/scheduler/index.js",
+    "worker": "tsx src/worker/index.js",
+    "dev": "tsx watch src/index.js",
+    "start": "tsx src/index.js",
+    "test": "node --experimental-vm-modules node_modules/jest/bin/jest.js"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "transform": {}
+  },
   "devDependencies": {
     "jest": "^30.5.2",
     "nodemon": "^3.1.14",
@@ -18,11 +20,13 @@
     "@prisma/adapter-pg": "7.10.1",
     "@prisma/client": "7.10.1",
     "bcryptjs": "^3.0.3",
+    "bullmq": "^6.9.1",
     "cookie-parser": "^1.4.7",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
     "express-rate-limit": "^8.7.6",
     "helmet": "^9.0.0",
+    "ioredis": "^6.2.0",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1",
     "tsx": "^4.23.15",

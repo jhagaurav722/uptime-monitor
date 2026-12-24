@@ -13,4 +13,7 @@ export const config = {
   accessTtl: "15m",
   refreshTtlDays: 7,
   allowPrivateTargets: process.env.ALLOW_PRIVATE_TARGETS === "true",
+  redisUrl: process.env.REDIS_URL || "redis://localhost:6379",
+  schedulerTickMs: Number(process.env.SCHEDULER_TICK_MS) || 10000,
+  workerConcurrency: Number(process.env.WORKER_CONCURRENCY) || 5,
 };
