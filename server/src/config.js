@@ -7,6 +7,7 @@ function required(name) {
 }
 
 export const config = {
+  failureThreshold: Number(process.env.FAILURE_THRESHOLD) || 3,
   port: Number(process.env.PORT) || 4000,
   nodeEnv: process.env.NODE_ENV || "development",
   jwtAccessSecret: required("JWT_ACCESS_SECRET"),

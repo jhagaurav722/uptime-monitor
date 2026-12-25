@@ -40,10 +40,11 @@ export const updateMonitor = asyncHandler(async (req, res) => {
   });
   if (!existing) return res.status(404).json({ error: "Monitor not found" });
 
-  const data = { ...req.body };
+    const data = { ...req.body };
+  const urlChanged = data.url !== undefined && data.url !== existing.url;
 
   // A different URL is effectively a different service: forget old state
-  if (data.url !== undefined && data.url !== existing.url) {
+  if (urlChanged) {
     data.currentStatus = "UNKNOWN";
     data.consecutiveFails = 0;
   }
@@ -52,10 +53,18 @@ export const updateMonitor = asyncHandler(async (req, res) => {
     data.nextCheckAt = new Date();
   }
 
-  const monitor = await prisma.monitor.update({
-    where: { id: existing.id },
-    data,
-  });
+  const [monitor] = await prisma.$transaction([
+    prisma.monitor.update({ where: { id: existing.id }, data }),
+    // ...and close any open incident, since it belonged to the old URL
+    ...(urlChanged
+      ? [
+          prisma.incident.updateMany({
+            where: { monitorId: existing.id, resolvedAt: null },
+            data: { resolvedAt: new Date() },
+          }),
+        ]
+      : []),
+  ]);
   res.json({ monitor });
 });
 

@@ -3,6 +3,7 @@ import { prisma } from "../db.js";
 import { config } from "../config.js";
 import { checkMonitor } from "../services/checker.js";
 import { createRedisConnection, CHECK_QUEUE } from "../queue/index.js";
+import { applyCheckOutcome } from "../services/monitorState.js";
 
 const connection = createRedisConnection();
 
@@ -34,8 +35,14 @@ async function processCheck(job) {
 
   console.log(
     `${new Date().toISOString()} ${r.success ? "UP  " : "FAIL"} ${monitor.name} ` +
-      `(${r.statusCode ?? r.errorType}, ${r.responseMs}ms)`
+    `(${r.statusCode ?? r.errorType}, ${r.responseMs}ms)`
   );
+  const outcome = await applyCheckOutcome(monitor.id, r, config.failureThreshold);
+  if (outcome?.transition === "WENT_DOWN") {
+    console.log(`${new Date().toISOString()} >>> ${monitor.name} is DOWN`);
+  } else if (outcome?.transition === "RECOVERED") {
+    console.log(`${new Date().toISOString()} >>> ${monitor.name} RECOVERED`);
+  }
   return { success: r.success };
 }
 
